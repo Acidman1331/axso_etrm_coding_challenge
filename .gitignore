@@ -1,0 +1,50 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.iobj
+*.ipdb
+*.tlog
+*.log
+
+# Package restores
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.assets.json
+
+# Test results
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# Publishing and deployment
+publish/
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+*.publishproj
+
+# Temporary and OS files
+[Tt]emp/
+*.tmp
+*.temp
+~$*
+.DS_Store
+Thumbs.db
