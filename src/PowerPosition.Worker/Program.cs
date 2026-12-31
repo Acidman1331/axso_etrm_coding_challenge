@@ -10,6 +10,17 @@ builder.Services
     .Bind(builder.Configuration.GetSection(PowerPositionOptions.SectionName))
     .ValidateOnStart();
 
+var shutdownGracePeriodSeconds =
+    builder.Configuration.GetValue(
+        "PowerPosition:ShutdownGracePeriodSeconds",
+        30);
+
+builder.Services.Configure<HostOptions>(options =>
+{
+    options.ShutdownTimeout =
+        TimeSpan.FromSeconds(shutdownGracePeriodSeconds);
+});
+
 builder.Services.AddSingleton<
     IValidateOptions<PowerPositionOptions>,
     PowerPositionOptionsValidator>();
@@ -38,7 +49,20 @@ builder.Services.AddSingleton<IReportWriter>(serviceProvider =>
         options.OutputDirectory,
         timeZoneConverter);
 });
-builder.Services.AddSingleton<GeneratePowerPositionReport>();
+builder.Services.AddSingleton<GeneratePowerPositionReport>(serviceProvider =>
+{
+    var options = serviceProvider
+        .GetRequiredService<IOptions<PowerPositionOptions>>()
+        .Value;
+
+    return new GeneratePowerPositionReport(
+        serviceProvider.GetRequiredService<IClock>(),
+        serviceProvider.GetRequiredService<IReportDateProvider>(),
+        serviceProvider.GetRequiredService<IPowerTradeSource>(),
+        serviceProvider.GetRequiredService<IReportWriter>(),
+        maxRetrievalAttempts: options.MaxRetryAttempts,
+        retryDelay: TimeSpan.FromSeconds(options.RetryDelaySeconds));
+});
 builder.Services.AddSingleton<IScheduleStore>(serviceProvider =>
 {
     var options = serviceProvider

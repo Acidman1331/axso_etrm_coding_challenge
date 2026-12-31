@@ -11,6 +11,27 @@ public sealed class Worker(
         logger.LogInformation(
             "PowerPosition worker starting.");
 
-        await coordinator.RunAsync(stoppingToken);
+        try
+        {
+            await coordinator.RunAsync(stoppingToken);
+        }
+        catch (OperationCanceledException)
+            when (stoppingToken.IsCancellationRequested)
+        {
+            logger.LogInformation(
+                "PowerPosition worker shutdown requested.");
+        }
+        catch (Exception exception)
+        {
+            logger.LogCritical(
+                exception,
+                "PowerPosition worker stopped because scheduling could not continue.");
+            throw;
+        }
+        finally
+        {
+            logger.LogInformation(
+                "PowerPosition worker stopped.");
+        }
     }
 }

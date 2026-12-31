@@ -40,6 +40,40 @@ public sealed class PowerPositionOptionsValidator :
                 "PowerPosition:MaxPendingOccurrences must be between 1 and 10000.");
         }
 
+        if (options.MaxRetryAttempts is < 1 or > 10)
+        {
+            return ValidateOptionsResult.Fail(
+                "PowerPosition:MaxRetryAttempts must be between 1 and 10.");
+        }
+
+        if (options.RetryDelaySeconds is < 0 or > 300)
+        {
+            return ValidateOptionsResult.Fail(
+                "PowerPosition:RetryDelaySeconds must be between 0 and 300.");
+        }
+
+        if (options.ShutdownGracePeriodSeconds is < 1 or > 300)
+        {
+            return ValidateOptionsResult.Fail(
+                "PowerPosition:ShutdownGracePeriodSeconds must be between 1 and 300.");
+        }
+
+        var outputDirectory =
+            Path.GetFullPath(options.OutputDirectory);
+        var stateDirectory =
+            Path.GetDirectoryName(
+                Path.GetFullPath(options.StateDatabasePath));
+
+        if (Directory.Exists(outputDirectory)
+            && !string.IsNullOrWhiteSpace(stateDirectory)
+            && outputDirectory.Equals(
+                stateDirectory,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            return ValidateOptionsResult.Fail(
+                "PowerPosition:OutputDirectory and state directory must be different.");
+        }
+
         try
         {
             var converter = new RegionalTimeZoneConverter(

@@ -14,4 +14,10 @@ public sealed class PowerPositionOptions
         "./state/power-position.db";
 
     public int MaxPendingOccurrences { get; init; } = 100;
+
+    public int MaxRetryAttempts { get; init; } = 3;
+
+    public int RetryDelaySeconds { get; init; } = 1;
+
+    public int ShutdownGracePeriodSeconds { get; init; } = 30;
 }

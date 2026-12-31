@@ -83,4 +83,42 @@ public sealed class PowerPositionOptionsValidatorTests
             "MaxPendingOccurrences",
             result.FailureMessage);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(11)]
+    public void Invalid_retry_attempts_fail_validation(int attempts)
+    {
+        var result = new PowerPositionOptionsValidator().Validate(
+            Options.DefaultName,
+            new PowerPositionOptions
+            {
+                TimeZoneId = "Europe/London",
+                MaxRetryAttempts = attempts
+            });
+
+        Assert.True(result.Failed);
+        Assert.Contains(
+            "MaxRetryAttempts",
+            result.FailureMessage);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(301)]
+    public void Invalid_retry_delay_fails_validation(int seconds)
+    {
+        var result = new PowerPositionOptionsValidator().Validate(
+            Options.DefaultName,
+            new PowerPositionOptions
+            {
+                TimeZoneId = "Europe/London",
+                RetryDelaySeconds = seconds
+            });
+
+        Assert.True(result.Failed);
+        Assert.Contains(
+            "RetryDelaySeconds",
+            result.FailureMessage);
+    }
 }
