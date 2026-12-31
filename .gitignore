@@ -48,3 +48,7 @@ PublishProfiles/
 ~$*
 .DS_Store
 Thumbs.db
+
+# Agent and implementation instructions
+AGENTS.md
+AXSO_PowerPosition_Implementation_and_Interview_Guide.md
