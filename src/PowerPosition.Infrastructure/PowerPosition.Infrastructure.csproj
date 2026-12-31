@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PowerPosition.Domain\PowerPosition.Domain.csproj" />
+    <ProjectReference Include="..\PowerPosition.Application\PowerPosition.Application.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

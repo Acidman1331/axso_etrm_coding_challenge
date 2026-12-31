@@ -1,10 +1,12 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/PowerPosition.Application/PowerPosition.Application.csproj" />
     <Project Path="src/PowerPosition.Domain/PowerPosition.Domain.csproj" />
     <Project Path="src/PowerPosition.Infrastructure/PowerPosition.Infrastructure.csproj" />
     <Project Path="src/PowerPosition.Worker/PowerPosition.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/PowerPosition.Application.Tests/PowerPosition.Application.Tests.csproj" />
     <Project Path="tests/PowerPosition.Domain.Tests/PowerPosition.Domain.Tests.csproj" />
     <Project Path="tests/PowerPosition.Infrastructure.Tests/PowerPosition.Infrastructure.Tests.csproj" />
     <Project Path="tests/PowerPosition.Worker.Tests/PowerPosition.Worker.Tests.csproj" />

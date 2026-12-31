@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\PowerPosition.Domain\PowerPosition.Domain.csproj" />
     <ProjectReference Include="..\..\src\PowerPosition.Infrastructure\PowerPosition.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\PowerPosition.Application\PowerPosition.Application.csproj" />
   </ItemGroup>
 
 </Project>

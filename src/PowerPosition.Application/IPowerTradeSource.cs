@@ -1,6 +1,6 @@
 using PowerPosition.Domain;
 
-namespace PowerPosition.Infrastructure;
+namespace PowerPosition.Application;
 
 public interface IPowerTradeSource
 {

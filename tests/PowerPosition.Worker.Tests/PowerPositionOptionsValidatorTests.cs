@@ -45,4 +45,42 @@ public sealed class PowerPositionOptionsValidatorTests
         Assert.True(result.Failed);
         Assert.Contains("not available", result.FailureMessage);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(1441)]
+    public void Invalid_interval_fails_validation(int intervalMinutes)
+    {
+        var result = new PowerPositionOptionsValidator().Validate(
+            Options.DefaultName,
+            new PowerPositionOptions
+            {
+                TimeZoneId = "Europe/London",
+                IntervalMinutes = intervalMinutes
+            });
+
+        Assert.True(result.Failed);
+        Assert.Contains("IntervalMinutes", result.FailureMessage);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(10001)]
+    public void Invalid_backlog_limit_fails_validation(int limit)
+    {
+        var result = new PowerPositionOptionsValidator().Validate(
+            Options.DefaultName,
+            new PowerPositionOptions
+            {
+                TimeZoneId = "Europe/London",
+                MaxPendingOccurrences = limit
+            });
+
+        Assert.True(result.Failed);
+        Assert.Contains(
+            "MaxPendingOccurrences",
+            result.FailureMessage);
+    }
 }

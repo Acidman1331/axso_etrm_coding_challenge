@@ -41,6 +41,10 @@ PublishProfiles/
 *.pubxml.user
 *.publishproj
 
+# PowerPosition runtime output and state
+[Ss]tate/
+[Rr]eports/
+
 # Temporary and OS files
 [Tt]emp/
 *.tmp

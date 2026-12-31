@@ -10,14 +10,14 @@ public sealed class PowerServiceTradeSourceTests
         var source = new PowerServiceTradeSource();
 
         var trades = await source.GetTradesAsync(
-            new DateOnly(2015, 4, 2),
+            new DateOnly(2024, 1, 1),
             CancellationToken.None);
 
         Assert.NotEmpty(trades);
 
         foreach (var trade in trades)
         {
-            Assert.Equal(new DateOnly(2015, 4, 2), trade.TradingDate);
+            Assert.Equal(new DateOnly(2024, 1, 1), trade.TradingDate);
             Assert.NotEmpty(trade.Periods);
 
             foreach (var period in trade.Periods)

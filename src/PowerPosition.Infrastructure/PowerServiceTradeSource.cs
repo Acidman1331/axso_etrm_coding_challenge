@@ -1,4 +1,5 @@
 using Axpo;
+using PowerPosition.Application;
 using PowerPosition.Domain;
 
 namespace PowerPosition.Infrastructure;
@@ -66,7 +67,7 @@ public sealed class PowerServiceTradeSource : IPowerTradeSource
         }
         catch (PowerServiceException exception)
         {
-            throw new PowerServiceInfrastructureException(
+            throw new PowerTradeRetrievalException(
                 "PowerService could not retrieve the requested power trades.",
                 exception);
         }
@@ -78,7 +79,7 @@ public sealed class PowerServiceTradeSource : IPowerTradeSource
             exception is not InvalidDataException
             and not DomainException)
         {
-            throw new PowerServiceInfrastructureException(
+            throw new PowerTradeRetrievalException(
                 "PowerService returned an unexpected data or service error.",
                 exception);
         }
